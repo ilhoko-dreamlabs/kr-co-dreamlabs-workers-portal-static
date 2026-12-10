@@ -3,7 +3,7 @@
   "reference": {
     "site": "https://assets.dreamlabs.co.kr/",
     "manifest": "https://assets.dreamlabs.co.kr/assets-manifest.json",
-    "manifestVersion": "0.1.2",
+    "manifestVersion": "0.1.3",
     "tokens": [
       "https://assets.dreamlabs.co.kr/css/dreamlabs-tokens.css",
       "https://assets.dreamlabs.co.kr/css/worker-host-tokens.css"

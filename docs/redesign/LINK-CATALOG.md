@@ -28,7 +28,7 @@ acceptance, authorization, Worker health or current image identity.
 | Worker Meet | `https://worker-meet.dreamlabs.co.kr/` | HTTPS 200; native application | Meeting/collaboration application |
 | Worker Gateway 로그인 | `https://workers.dreamlabs.co.kr/oauth2/sign_in` | HTTPS 200; sign-in page | Authentication boundary explanation, not Portal home |
 | Worker Manual | `https://manual.workers.dreamlabs.co.kr/` | HTTPS 200 | User/admin guide hub |
-| DreamLabs Assets | `https://assets.dreamlabs.co.kr/` | HTTPS 200; Asset Pack 0.1.2 candidate-inspection, mixed approval | Brand, Worker, product and footer assets |
+| DreamLabs Assets | `https://assets.dreamlabs.co.kr/` | 2026-12-10 HTTPS 200; Asset Pack 0.1.3 candidate-inspection, mixed approval | Brand, Worker, product and footer assets |
 | DreamLabs HR System | `https://hr.dreamlabs.co.kr/` | HTTPS 200; application shell and route manifest reviewed | Connected organization/role system; access policy owner review required |
 
 ## Worker Host use cases

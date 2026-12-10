@@ -21,7 +21,8 @@ test("portal stays a static navigation hub without runtime authority", async () 
 });
 
 test("download UI opens the exact password-protected Portal artifact without handling a password", async () => {
-  const [page, script, config] = await Promise.all([
+  const [home, page, script, config] = await Promise.all([
+    read("site/index.html"),
     read("site/download/index.html"),
     read("site/js/portal.js"),
     read("site/data/download-config.json").then(JSON.parse),
@@ -36,6 +37,7 @@ test("download UI opens the exact password-protected Portal artifact without han
   assert.match(config.source.assetUrl, /^https:\/\/github\.com\/.*\/releases\/download\//u);
   assert.match(page, /data-download-link/u);
   assert.match(page, /압축 암호/u);
+  assert.match(home, /ZIP을 다운로드한 뒤 압축을 풀 때 전달받은 암호를 입력/u);
   assert.match(page, /data-download-sha256/u);
   assert.doesNotMatch(page, /name="key"|type="password"|method="post"/iu);
   assert.doesNotMatch(script, /keyInput|artifactInput|formData|localStorage|sessionStorage|\/v1\/downloads/iu);
@@ -117,7 +119,7 @@ test("portal uses only the approved tracked Asset Pack runtime asset", async () 
     read("site/index.html"),
   ]);
   assert.equal(lock.reference.site, "https://assets.dreamlabs.co.kr/");
-  assert.equal(lock.reference.manifestVersion, "0.1.2");
+  assert.equal(lock.reference.manifestVersion, "0.1.3");
   assert.equal(lock.reference.catalogStatus, "candidate-inspection");
   assert.equal(lock.reference.approvalStatus, "mixed");
   assert.equal(lock.packaging.mode, "hybrid");
