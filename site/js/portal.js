@@ -106,11 +106,14 @@ async function loadPublicationFacts() {
     const response = await fetch("/build-manifest.json", { cache: "no-cache", credentials: "same-origin" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const manifest = await response.json();
-    if (revision) revision.textContent = manifest.sourceRevision || "미확인";
-    if (artifact) artifact.textContent = `${Array.isArray(manifest.files) ? manifest.files.length : 0}개 정적 파일`;
+    if (!/^[a-f0-9]{40}$/u.test(manifest?.sourceRevision ?? "") || !Array.isArray(manifest.files)) {
+      throw new Error("Invalid build manifest");
+    }
+    if (revision) revision.textContent = manifest.sourceRevision;
+    if (artifact) artifact.textContent = `${manifest.files.length}개 정적 파일`;
   } catch {
-    if (revision) revision.textContent = "로컬 또는 미배포 소스";
-    if (artifact) artifact.textContent = "빌드 후 manifest 생성";
+    if (revision) revision.textContent = "게시 정보 확인 불가";
+    if (artifact) artifact.textContent = "파일 정보 확인 불가";
   }
 }
 

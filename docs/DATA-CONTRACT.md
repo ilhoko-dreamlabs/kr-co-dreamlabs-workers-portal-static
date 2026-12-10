@@ -87,6 +87,8 @@ Later Portal publications are compared with this fixture; they do not mutate it.
 
 - schema: `schemas/portal-status.schema.json`, version `2.0.0`;
 - records only the catalog review timestamp and the Portal's static-publication boundary;
+- `catalogReviewedAt` mirrors the directory's `reviewedAt`. Each item's
+  `linkReview.observedAt` records that destination's public response check;
 - `runtimeAuthority` and `liveWorkerData` must remain `false`.
 
 ## `site/data/download-config.json`
